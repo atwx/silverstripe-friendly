@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 – 2026-12-05
+
+- Favicons of the landing and login pages in their own include
+  `Atwx\Friendly\Includes\FriendlyIcons`, so an app can use other paths or add
+  its web app manifest.
+
 ## 0.1.0 – 2026-12-05
 
 - The friendly apps in the frontdesk kit's app switcher (moved from the kit 0.4).

@@ -45,6 +45,10 @@ Atwx\Friendly\FriendlyProduct:
 @import "../../../../vendor/atwx/silverstripe-friendly/client/src/friendly.css";
 ```
 
+Favicons: `/favicon.svg`, `/favicon.ico` and `/apple-touch-icon.png` by default.
+An app with other paths (or a web app manifest) overrides the include with its
+own `app/templates/Atwx/Friendly/Includes/FriendlyIcons.ss`.
+
 The name defaults to the current app's title in the switcher. Footer: `credit`
 and `footer_links` (label => URL; the first one is the credit's link).
 
