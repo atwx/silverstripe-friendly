@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 – 2026-12-05
+
+- friendlymail links to friendlymails.eu (friendlymail.eu belongs to someone else).
+
 ## 0.1.3 – 2026-12-05
 
 - No "Log in via Silvergate" button in the friendly apps (also not below Google and other login options): `FrontdeskSecurityExtension.silvergate_login_url` is empty.
