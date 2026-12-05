@@ -1,0 +1,9 @@
+---
+Name: modules-friendly
+After: '#modules-project'
+Before: '#modules-other'
+---
+# Before the other modules, so templates/Security.ss wins over the frontdesk kit's.
+SilverStripe\Core\Manifest\ModuleManifest:
+  module_priority:
+    - atwx/silverstripe-friendly

@@ -1,0 +1,290 @@
+/*
+ * Landing and login pages of the friendly apps (atwx/silverstripe-friendly).
+ * Import it in the app's Vite build; the accent colour comes from the config
+ * (FriendlyProduct.accent, set as --fl-accent on <body>).
+ * Fonts are self-hosted (no third-party requests): the app needs
+ * @fontsource-variable/kantumruy-pro and @fontsource-variable/inter.
+ */
+@import "@fontsource-variable/kantumruy-pro";
+@import "@fontsource-variable/inter";
+
+.fl {
+    --fl-ink: #000;
+    --fl-accent: #5f30aa; /* overridden per app on <body> */
+    --fl-yellow: #ffd26e;
+    --fl-yellow-soft: rgba(255, 210, 110, 0.5);
+    --fl-orange: #ea9036;
+    --fl-gutter: 120px;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    background: #fff;
+    color: var(--fl-ink);
+    font-family: "Kantumruy Pro Variable", system-ui, sans-serif;
+    font-size: 16px;
+}
+
+/* Header */
+.fl-header {
+    position: relative;
+    z-index: 1;
+    background: #fff;
+    box-shadow: 0 2px 8px 0 #e6e6e6;
+}
+.fl-header__inner {
+    display: flex;
+    align-items: center;
+    gap: 33px;
+    height: 65px;
+    padding: 0 var(--fl-gutter);
+}
+.fl-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: inherit;
+    text-decoration: none;
+    font-family: "Inter Variable", system-ui, sans-serif;
+    font-weight: 500;
+}
+.fl-brand img {
+    display: block;
+}
+.fl-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 30px;
+    background: var(--fl-yellow-soft);
+    font-weight: 500;
+    white-space: nowrap;
+}
+.fl-header .fl-pill {
+    font-family: "Inter Variable", system-ui, sans-serif;
+}
+
+/* Hero */
+.fl-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px var(--fl-gutter);
+}
+.fl-hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+}
+/* The illustration starts at the heading, below the 40px badge and its 30px gap. */
+.fl-hero > .fl-art {
+    margin-top: 70px;
+}
+.fl-hero > .fl-art:has(+ .fl-login) {
+    margin-top: 0;
+}
+.fl-hero__text {
+    max-width: 666px;
+}
+.fl-hero__text .fl-pill {
+    margin-bottom: 30px;
+}
+.fl-title {
+    margin: 0 0 25px;
+    font-size: 32px;
+    line-height: 35px;
+    font-weight: 600;
+}
+.fl-lead {
+    margin: 0 0 40px;
+    line-height: 28px;
+}
+.fl-lead strong {
+    color: var(--fl-accent);
+    font-weight: 500;
+}
+.fl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+.fl-button {
+    display: inline-flex;
+    align-items: center;
+    height: 47px;
+    padding: 0 17px;
+    border-radius: 10px;
+    background: var(--fl-yellow);
+    color: var(--fl-ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition: filter 0.15s;
+}
+.fl-button:hover,
+.fl-button:focus-visible {
+    filter: brightness(0.95);
+}
+.fl-button--secondary {
+    background: var(--fl-orange);
+}
+
+/* Illustration: logo mark with rays and confetti, positions from the design. */
+.fl-art {
+    position: relative;
+    flex: none;
+    width: 201px;
+    height: 170px;
+}
+.fl-art > * {
+    position: absolute;
+}
+.fl-art__mark {
+    left: 0;
+    top: 63.71px;
+}
+.fl-art__ray {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.fl-art__ray img {
+    display: block;
+}
+.fl-art__ray--1 { left: 144.79px; top: 1.63px; width: 64.01px; height: 78.41px; }
+.fl-art__ray--1 img { transform: rotate(19.43deg); }
+.fl-art__ray--2 { left: 168.19px; top: 49.73px; width: 64.62px; height: 62.98px; }
+.fl-art__ray--2 img { transform: rotate(58.8deg); }
+.fl-art__ray--3 { left: 100.28px; top: 11.49px; width: 55.26px; height: 58.68px; }
+.fl-art__ray--3 img { transform: rotate(-15.12deg); }
+.fl-art__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 1px;
+}
+.fl-art__dot--pink { left: 144px; top: 107px; background: #f291c2; }
+.fl-art__dot--blue { left: 191px; top: 41px; background: #74c2e8; }
+.fl-art__dot--green { left: 89px; top: 16px; background: #ade573; }
+
+/* Footer */
+.fl-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px 33px;
+    padding: 0 var(--fl-gutter) 35px;
+}
+.fl-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+.fl-footer a:hover {
+    text-decoration: underline;
+}
+.fl-footer__credit {
+    margin: 0;
+    font-size: 14px;
+}
+.fl-footer__links {
+    display: flex;
+    gap: 33px;
+    font-weight: 500;
+}
+
+/* Login card next to the illustration */
+.fl-login {
+    width: 100%;
+    max-width: 420px;
+}
+.fl-login .fl-title {
+    margin-bottom: 8px;
+}
+.fl-login__tenant {
+    margin: 0 0 25px;
+    color: var(--fl-accent);
+    font-weight: 500;
+}
+.fl-login__content {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+.fl-login .btn-primary,
+.fl-login input[type="submit"] {
+    --btn-color: var(--fl-yellow);
+    --btn-fg: var(--fl-ink);
+    border-color: var(--fl-yellow);
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .fl {
+        --fl-gutter: 20px;
+    }
+    .fl-header__inner {
+        justify-content: space-between;
+    }
+    .fl-main {
+        align-items: flex-start;
+        padding-top: 25px;
+    }
+    .fl-hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 25px;
+        width: 100%;
+    }
+    .fl-hero__text .fl-pill {
+        display: none;
+    }
+    .fl-title {
+        margin-bottom: 20px;
+    }
+    .fl-lead {
+        margin-bottom: 25px;
+    }
+    .fl-hero > .fl-art {
+        margin: 0 0 0 3px;
+    }
+    .fl-footer {
+        flex-direction: column-reverse;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+/* "Forgot password" and other links inside the login forms */
+.fl-login #ForgotPassword {
+    margin: 16px 0 0;
+}
+.fl-login form a,
+.fl-login__content a {
+    color: var(--fl-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.fl-login .message:not(:empty) {
+    margin: 0 0 20px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--fl-yellow-soft);
+}
+
+/* Logos of the suite's apps above the login form (FrontdeskAppSwitcher show_on_login). */
+.fl-suite-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+.fl-suite-logos img {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+}

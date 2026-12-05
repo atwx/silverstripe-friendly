@@ -1,0 +1,51 @@
+---
+Name: friendly-suite
+After: '#silverstripe-frontdesk-kit'
+---
+# The friendly apps in the frontdesk kit's app switcher; each app names itself
+# (`current`) and may narrow the list per person (`filter`).
+Atwx\SilverstripeFrontdeskKit\View\FrontdeskAppSwitcher:
+  enabled: true
+  title: 'friendlysuite'
+  logo: 'atwx/silverstripe-friendly:client/suite/friendlysuite.svg'
+  apps:
+    friendlyteam:
+      title: 'friendlyteam'
+      description: 'Anmeldung und Zugriff für die friendly-Apps'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlyteam.svg'
+      url: 'https://friendlyteam.atw.cx'
+    friendlyboard:
+      title: 'friendlyboard'
+      description: 'Projekte, Aufgaben und Wochenplanung im Team'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlyboard.svg'
+      url: 'https://friendlyboard.eu'
+    friendlyplay:
+      title: 'friendlyplay'
+      description: 'Bestenlisten, Signale und Achievements für Spiele'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlyplay.svg'
+      url: 'https://friendlyplay.eu'
+    friendlybase:
+      title: 'friendlybase'
+      description: 'Dokumentation und Konzepte in gemeinsamen Räumen'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlybase.svg'
+      url: 'https://friendlybase.eu'
+    friendlymaps:
+      title: 'friendlymaps'
+      description: 'Eigene Vektorkarten für Websites und Apps'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlymaps.svg'
+      url: 'https://friendlymaps.eu'
+    friendlydesk:
+      title: 'friendlydesk'
+      description: 'Formulare, Kampagnen und Vorlagen'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlydesk.svg'
+      url: 'https://friendlydesk.eu'
+    friendlychat:
+      title: 'friendlychat'
+      description: 'Kampagnen und Dialoge über WhatsApp'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlychat.svg'
+      url: 'https://friendlychat.eu'
+    friendlymail:
+      title: 'friendlymail'
+      description: 'Listen, Anmeldeformulare und Aussendungen'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlymail.svg'
+      url: 'https://friendlymail.eu'

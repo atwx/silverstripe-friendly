@@ -1,0 +1,122 @@
+<?php
+
+namespace Atwx\Friendly;
+
+use Atwx\SilverstripeFrontdeskKit\View\FrontdeskAppSwitcher;
+use SilverStripe\Core\Config\Configurable;
+use SilverStripe\Core\Injector\Injectable;
+use SilverStripe\Core\Manifest\ModuleResourceLoader;
+use SilverStripe\Model\ArrayData;
+use SilverStripe\Model\List\ArrayList;
+use SilverStripe\View\TemplateGlobalProvider;
+
+/**
+ * The friendly app this is: name, colour and marks for the shared landing and
+ * login pages (templates/Security.ss, Includes/FriendlyHeader etc.).
+ *
+ *   Atwx\Friendly\FriendlyProduct:
+ *     accent: '#5f30aa'
+ *     badge: 'Private Beta'
+ *     logo: '/favicon.svg'
+ *
+ * The name defaults to the title of the current app in the app switcher
+ * (FrontdeskAppSwitcher.current). Available in templates as $FriendlyProduct.
+ */
+class FriendlyProduct implements TemplateGlobalProvider
+{
+    use Configurable;
+    use Injectable;
+
+    /** The product's name; empty = the current app's title in the app switcher. */
+    private static string $name = '';
+
+    /** Accent colour of headings, links and buttons on the landing and login pages. */
+    private static string $accent = '#5f30aa';
+
+    /** A pill next to the name in the header, e.g. 'Private Beta'; empty = none. */
+    private static string $badge = '';
+
+    /** The logo next to the name in the header (module resource, path below the web root or URL). */
+    private static string $logo = '/favicon.svg';
+
+    /** The large mark in the illustration; empty = the logo. */
+    private static string $mark = '';
+
+    /**
+     * Stylesheets of the app's Vite build for these pages (paths as for $Vite):
+     * one that imports client/src/friendly.css, and the app's Tailwind build for the forms.
+     *
+     * @var array<int, string>
+     */
+    private static array $stylesheets = [
+        'app/client/src/css/friendly.css',
+        'app/client/src/css/tailwind.css',
+    ];
+
+    /** The line in the footer before the links. */
+    private static string $credit = 'Ein Produkt von Adiwidjaja Teamworks';
+
+    /** @var array<string, string> label => URL, the credit's link first */
+    private static array $footer_links = [
+        'adiwidjaja.com' => 'https://www.adiwidjaja.com',
+        'Impressum' => 'https://www.adiwidjaja.com/impressum',
+        'Datenschutz' => 'https://www.adiwidjaja.com/datenschutz',
+    ];
+
+    public static function get_template_global_variables(): array
+    {
+        return ['FriendlyProduct' => 'forTemplate'];
+    }
+
+    public static function forTemplate(): ArrayData
+    {
+        $config = static::config();
+        $logo = static::resourceURL((string) $config->get('logo'));
+        $mark = (string) $config->get('mark');
+        $links = ArrayList::create();
+        foreach ((array) $config->get('footer_links') as $title => $url) {
+            $links->push(ArrayData::create(['Title' => (string) $title, 'URL' => (string) $url]));
+        }
+        $stylesheets = ArrayList::create();
+        foreach ((array) $config->get('stylesheets') as $path) {
+            if ($path) {
+                $stylesheets->push(ArrayData::create(['Path' => (string) $path]));
+            }
+        }
+        return ArrayData::create([
+            'Name' => static::name(),
+            'Accent' => (string) $config->get('accent'),
+            'Badge' => (string) $config->get('badge'),
+            'Logo' => $logo,
+            'Mark' => $mark !== '' ? static::resourceURL($mark) : $logo,
+            'Stylesheets' => $stylesheets,
+            'Credit' => (string) $config->get('credit'),
+            'CreditLink' => $links->first(),
+            'FooterLinks' => $links->count() > 1 ? $links->limit(PHP_INT_MAX, 1) : ArrayList::create(),
+            'Ray1' => static::resourceURL('atwx/silverstripe-friendly:client/art/ray-1.svg'),
+            'Ray2' => static::resourceURL('atwx/silverstripe-friendly:client/art/ray-2.svg'),
+            'Ray3' => static::resourceURL('atwx/silverstripe-friendly:client/art/ray-3.svg'),
+        ]);
+    }
+
+    public static function name(): string
+    {
+        $name = (string) static::config()->get('name');
+        if ($name !== '') {
+            return $name;
+        }
+        $switcher = FrontdeskAppSwitcher::config();
+        $current = (string) $switcher->get('current');
+        $apps = (array) $switcher->get('apps');
+        return (string) ($apps[$current]['title'] ?? $current);
+    }
+
+    /** A URL or a path below the web root stays; anything else is a module resource. */
+    public static function resourceURL(string $resource): string
+    {
+        if ($resource === '' || str_starts_with($resource, '/') || preg_match('#^[a-z][a-z0-9+.-]*://#i', $resource)) {
+            return $resource;
+        }
+        return (string) ModuleResourceLoader::resourceURL($resource);
+    }
+}
