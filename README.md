@@ -34,6 +34,7 @@ Atwx\Friendly\FriendlyProduct:
   badge: 'Private Beta'          # pill in the header, optional
   logo: '/favicon.svg'           # next to the name
   mark: 'app/client/public/landing/mark.svg'   # the large mark, optional (default: logo)
+  show_tenant: true              # name the tenant on the login page (tenant from the host)
   # stylesheets: [...]           # default: app/client/src/css/friendly.css + tailwind.css
 ```
 

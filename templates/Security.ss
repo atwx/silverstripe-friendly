@@ -6,7 +6,7 @@
 <head>
     <% include Atwx\Friendly\Includes\FriendlyHead %>
     <meta name="robots" content="noindex, nofollow">
-    <title>$Title – <% if $CurrentTenant %>$CurrentTenant.Title<% else %>$FriendlyProduct.Name<% end_if %></title>
+    <title>$Title – <% if $FriendlyProduct.ShowTenant && $CurrentTenant %>$CurrentTenant.Title<% else %>$FriendlyProduct.Name<% end_if %></title>
 </head>
 <body class="fl" data-theme="light" style="--fl-accent: $FriendlyProduct.Accent.ATT">
 <% include Atwx\Friendly\Includes\FriendlyHeader %>
@@ -23,7 +23,7 @@
             </ul>
             <% end_if %>
             <h1 class="fl-title">$Title</h1>
-            <% if $CurrentTenant %><p class="fl-login__tenant">$CurrentTenant.Title</p><% end_if %>
+            <% if $FriendlyProduct.ShowTenant && $CurrentTenant %><p class="fl-login__tenant">$CurrentTenant.Title</p><% end_if %>
             <% if $Message %>
             <div role="alert" class="alert $FrontdeskAlertClass($MessageType) mb-4">$Message</div>
             <% end_if %>

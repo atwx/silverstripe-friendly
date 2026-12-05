@@ -53,6 +53,12 @@ class FriendlyProduct implements TemplateGlobalProvider
         'app/client/src/css/tailwind.css',
     ];
 
+    /**
+     * Whether the login page names the current tenant (title and below the heading), for apps that
+     * resolve the tenant from the host; off where it would only be the default tenant.
+     */
+    private static bool $show_tenant = false;
+
     /** The line in the footer before the links. */
     private static string $credit = 'Ein Produkt von Adiwidjaja Teamworks';
 
@@ -90,6 +96,7 @@ class FriendlyProduct implements TemplateGlobalProvider
             'Logo' => $logo,
             'Mark' => $mark !== '' ? static::resourceURL($mark) : $logo,
             'Stylesheets' => $stylesheets,
+            'ShowTenant' => (bool) $config->get('show_tenant'),
             'Credit' => (string) $config->get('credit'),
             'CreditLink' => $links->first(),
             'FooterLinks' => $links->count() > 1 ? $links->limit(PHP_INT_MAX, 1) : ArrayList::create(),
