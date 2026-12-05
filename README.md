@@ -9,8 +9,8 @@ friendly product family lives here.
 - **App switcher of the suite:** the list of the friendly apps with logos
   (`_config/friendly.yml`, `client/suite/`), switched on. The app names itself.
 - **Landing and login pages** like friendlydesk.eu: `templates/Security.ss`
-  (replaces the kit's; log in, lost password, MFA, Silvergate link, tenant
-  name) and the includes `Atwx\Friendly\Includes\FriendlyHead`,
+  (replaces the kit's; log in, lost password, MFA, tenant name; no
+  Silvergate button in the friendly apps) and the includes `Atwx\Friendly\Includes\FriendlyHead`,
   `FriendlyHeader`, `FriendlyArt`, `FriendlyFooter` for the app's own landing page.
 
 Not here: anything only one app needs.

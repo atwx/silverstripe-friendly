@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 – 2026-12-05
+
+- No "Log in via Silvergate" button in the friendly apps (also not below Google and other login options): `FrontdeskSecurityExtension.silvergate_login_url` is empty.
+
 ## 0.1.2 – 2026-12-05
 
 - Logout and other pages with a session message: the message no longer shows a second box inside the alert.

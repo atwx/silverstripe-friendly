@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <%-- Log in, MFA, lost and change password, log out and permission denied
      (Security controller) of a friendly app: illustration left, form right.
+     No "Log in via Silvergate" button in the friendly apps (decided 2026-12-05).
      Replaces the frontdesk kit's Security.ss (module_priority). --%>
 <html lang="$FrontdeskLang">
 <head>
@@ -29,16 +30,6 @@
             <% end_if %>
             <% if $Content && $Content != $Message %><div class="fl-login__content">$Content</div><% end_if %>
             $Form
-            <% if $SilvergateLoginLink %>
-                <% if $HasAlternativeLogins %>
-                    <div class="mt-3"></div>
-                <% else %>
-                    <div class="divider"><%t Atwx\SilverstripeFrontdeskKit\Security\FrontdeskSecurityExtension.OR 'or' %></div>
-                <% end_if %>
-                <a href="$SilvergateLoginLink" class="btn btn-outline w-full fdk-silvergate-login">
-                    <%t Atwx\SilverstripeFrontdeskKit\Security\FrontdeskSecurityExtension.SILVERGATE 'Log in via Silvergate' %>
-                </a>
-            <% end_if %>
         </div>
     </div>
 </main>
