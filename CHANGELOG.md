@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 – 2026-12-05
+
+- Logout and other pages with a session message: the message no longer shows a second box inside the alert.
+- Notices (warning, info) on the login pages in the soft yellow of the messages.
+
 ## 0.1.1 – 2026-12-05
 
 - Favicons of the landing and login pages in their own include

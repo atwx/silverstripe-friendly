@@ -273,6 +273,20 @@
     border-radius: 10px;
     background: var(--fl-yellow-soft);
 }
+/* Notices in the soft yellow of the messages; errors and successes keep the alert colours. */
+.fl-login .alert-warning,
+.fl-login .alert-info {
+    border: 0;
+    background: var(--fl-yellow-soft);
+    color: inherit;
+}
+/* A session message (e.g. on logout) already sits in an alert: no second box inside it. */
+.fl-login .alert .message:not(:empty) {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+}
 
 /* Logos of the suite's apps above the login form (FrontdeskAppSwitcher show_on_login). */
 .fl-suite-logos {
