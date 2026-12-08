@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5 – 2026-12-08
+
+- Works with atwx/silverstripe-frontdesk-kit 0.5 too.
+
 ## 0.1.4 – 2026-12-05
 
 - friendlymail links to friendlymails.eu (friendlymail.eu belongs to someone else).
