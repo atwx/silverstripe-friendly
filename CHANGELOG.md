@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7 – 2026-12-10
+
+- Works with atwx/silverstripe-frontdesk-kit 0.7 too.
+
 ## 0.1.6 – 2026-12-08
 
 - Works with atwx/silverstripe-frontdesk-kit 0.6 too.
