@@ -16,7 +16,7 @@ class FriendlyProductTest extends SapphireTest
 
         $this->assertSame('friendlysuite', $switcher->Title);
         $keys = $switcher->Apps->column('Key');
-        foreach (['friendlyteam', 'friendlydesk', 'friendlychat', 'friendlymail'] as $app) {
+        foreach (['friendlyhub', 'friendlydesk', 'friendlychat', 'friendlymail'] as $app) {
             $this->assertContains($app, $keys);
         }
         $this->assertStringContainsString('silverstripe-friendly/client/suite/friendlydesk.svg', $switcher->Apps->find('Key', 'friendlydesk')->Logo);

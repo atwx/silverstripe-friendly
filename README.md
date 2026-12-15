@@ -1,7 +1,7 @@
 # silverstripe-friendly
 
 What the friendly apps (friendlydesk, friendlychat, friendlymail, friendlyboard,
-friendlymaps, friendlybase, friendlyplay, friendlyteam) share on top of
+friendlymaps, friendlybase, friendlyplay, friendlyhub) share on top of
 [`atwx/silverstripe-frontdesk-kit`](https://github.com/atwx/silverstripe-frontdesk-kit).
 The kit stays neutral (customer projects use it too); everything that is the
 friendly product family lives here.

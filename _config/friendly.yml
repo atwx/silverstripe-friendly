@@ -9,11 +9,11 @@ Atwx\SilverstripeFrontdeskKit\View\FrontdeskAppSwitcher:
   title: 'friendlysuite'
   logo: 'atwx/silverstripe-friendly:client/suite/friendlysuite.svg'
   apps:
-    friendlyteam:
-      title: 'friendlyteam'
-      description: 'Anmeldung und Zugriff für die friendly-Apps'
-      logo: 'atwx/silverstripe-friendly:client/suite/friendlyteam.svg'
-      url: 'https://friendlyteam.atw.cx'
+    friendlyhub:
+      title: 'friendlyhub'
+      description: 'Deine Anwendungen und Zugänge'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlyhub.svg'
+      url: 'https://friendlyhub.atw.cx'
     friendlyboard:
       title: 'friendlyboard'
       description: 'Projekte, Aufgaben und Wochenplanung im Team'
