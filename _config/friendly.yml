@@ -13,7 +13,7 @@ Atwx\SilverstripeFrontdeskKit\View\FrontdeskAppSwitcher:
       title: 'friendlyhub'
       description: 'Deine Anwendungen und Zugänge'
       logo: 'atwx/silverstripe-friendly:client/suite/friendlyhub.svg'
-      url: 'https://friendlyhub.atw.cx'
+      url: 'https://friendlyhub.eu'
     friendlyboard:
       title: 'friendlyboard'
       description: 'Projekte, Aufgaben und Wochenplanung im Team'

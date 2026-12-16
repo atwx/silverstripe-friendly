@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10 – 2026-12-16
+
+- friendlyhub in the app switcher is now https://friendlyhub.eu (was friendlyhub.atw.cx,
+  which no longer answers).
+
 ## 0.1.9 – 2026-12-16
 
 - Allows atwx/silverstripe-frontdesk-kit 0.9.
