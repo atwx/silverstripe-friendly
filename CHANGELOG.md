@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.9 – 2026-12-16
 
 - Allows atwx/silverstripe-frontdesk-kit 0.9.
 - friendlyteam is now friendlyhub in the app switcher (key, title, description, logo,
