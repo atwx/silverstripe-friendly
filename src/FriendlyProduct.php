@@ -6,6 +6,7 @@ use Atwx\SilverstripeFrontdeskKit\View\FrontdeskAppSwitcher;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\Core\Manifest\ModuleResourceLoader;
+use SilverStripe\i18n\i18n;
 use SilverStripe\Model\ArrayData;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\View\TemplateGlobalProvider;
@@ -59,14 +60,30 @@ class FriendlyProduct implements TemplateGlobalProvider
      */
     private static bool $show_tenant = false;
 
-    /** The line in the footer before the links. */
-    private static string $credit = 'Ein Produkt von Adiwidjaja Teamworks';
+    /** The line in the footer before the links; empty = the translated text CREDIT in lang/. */
+    private static string $credit = '';
 
-    /** @var array<string, string> label => URL, the credit's link first */
+    /**
+     * Label => URL, the credit's link first. A label is translated by the key LINK_<LABEL>
+     * in lang/ (e.g. LINK_IMPRESSUM); without one it is shown as it is.
+     *
+     * @var array<string, string>
+     */
     private static array $footer_links = [
         'adiwidjaja.com' => 'https://www.adiwidjaja.com',
         'Impressum' => 'https://www.adiwidjaja.com/impressum',
         'Datenschutz' => 'https://www.adiwidjaja.com/datenschutz',
+    ];
+
+    /**
+     * URL => URL of its English version, linked in every interface language but German.
+     *
+     * @var array<string, string>
+     */
+    private static array $international_urls = [
+        'https://www.adiwidjaja.com' => 'https://www.adiwidjaja.com/en',
+        'https://www.adiwidjaja.com/impressum' => 'https://www.adiwidjaja.com/en/imprint',
+        'https://www.adiwidjaja.com/datenschutz' => 'https://www.adiwidjaja.com/en/privacy',
     ];
 
     public static function get_template_global_variables(): array
@@ -79,9 +96,13 @@ class FriendlyProduct implements TemplateGlobalProvider
         $config = static::config();
         $logo = static::resourceURL((string) $config->get('logo'));
         $mark = (string) $config->get('mark');
+        $credit = (string) $config->get('credit');
         $links = ArrayList::create();
         foreach ((array) $config->get('footer_links') as $title => $url) {
-            $links->push(ArrayData::create(['Title' => (string) $title, 'URL' => (string) $url]));
+            $links->push(ArrayData::create([
+                'Title' => static::linkTitle((string) $title),
+                'URL' => static::localizedURL((string) $url),
+            ]));
         }
         $stylesheets = ArrayList::create();
         foreach ((array) $config->get('stylesheets') as $path) {
@@ -97,13 +118,29 @@ class FriendlyProduct implements TemplateGlobalProvider
             'Mark' => $mark !== '' ? static::resourceURL($mark) : $logo,
             'Stylesheets' => $stylesheets,
             'ShowTenant' => (bool) $config->get('show_tenant'),
-            'Credit' => (string) $config->get('credit'),
+            'Credit' => $credit !== '' ? $credit : _t(self::class . '.CREDIT', 'A product by Adiwidjaja Teamworks'),
             'CreditLink' => $links->first(),
             'FooterLinks' => $links->count() > 1 ? $links->limit(PHP_INT_MAX, 1) : ArrayList::create(),
             'Ray1' => static::resourceURL('atwx/silverstripe-friendly:client/art/ray-1.svg'),
             'Ray2' => static::resourceURL('atwx/silverstripe-friendly:client/art/ray-2.svg'),
             'Ray3' => static::resourceURL('atwx/silverstripe-friendly:client/art/ray-3.svg'),
         ]);
+    }
+
+    /** The label in the interface language; labels without a translation stay as they are. */
+    protected static function linkTitle(string $title): string
+    {
+        $key = 'LINK_' . strtoupper(trim((string) preg_replace('/[^a-z0-9]+/i', '_', $title), '_'));
+        return (string) _t(self::class . '.' . $key, $title);
+    }
+
+    protected static function localizedURL(string $url): string
+    {
+        if (str_starts_with(strtolower(i18n::get_locale()), 'de')) {
+            return $url;
+        }
+        $urls = (array) static::config()->get('international_urls');
+        return (string) ($urls[$url] ?? $url);
     }
 
     public static function name(): string
