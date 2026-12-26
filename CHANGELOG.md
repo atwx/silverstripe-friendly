@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11 – 2026-12-26
+
+- The footer of the landing and login pages follows the interface language (en, de, nl, da):
+  credit, labels and, outside German, links to the English imprint and privacy pages.
+  Own `credit` texts and labels stay as configured.
+
 ## 0.1.10 – 2026-12-16
 
 - friendlyhub in the app switcher is now https://friendlyhub.eu (was friendlyhub.atw.cx,

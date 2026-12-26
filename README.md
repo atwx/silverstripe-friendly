@@ -50,7 +50,9 @@ An app with other paths (or a web app manifest) overrides the include with its
 own `app/templates/Atwx/Friendly/Includes/FriendlyIcons.ss`.
 
 The name defaults to the current app's title in the switcher. Footer: `credit`
-and `footer_links` (label => URL; the first one is the credit's link).
+and `footer_links` (label => URL; the first one is the credit's link). The default
+texts follow the interface language (`lang/`: en, de, nl, da); `international_urls`
+names the English pages linked in every language but German.
 
 ## A landing page of its own
 
