@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.12 – 2026-12-27
+
+- friendlycheck in the app switcher (https://friendlycheck.eu).
+
 ## 0.1.11 – 2026-12-26
 
 - The footer of the landing and login pages follows the interface language (en, de, nl, da):
