@@ -49,6 +49,11 @@ Atwx\SilverstripeFrontdeskKit\View\FrontdeskAppSwitcher:
       description: 'Listen, Anmeldeformulare und Aussendungen'
       logo: 'atwx/silverstripe-friendly:client/suite/friendlymail.svg'
       url: 'https://friendlymails.eu'
+    friendlycheck:
+      title: 'friendlycheck'
+      description: 'Websites regelmäßig prüfen'
+      logo: 'atwx/silverstripe-friendly:client/suite/friendlycheck.svg'
+      url: 'https://friendlycheck.eu'
 # No "Log in via Silvergate" button on the login pages of the friendly apps
 # (also not below further login options such as Google).
 Atwx\SilverstripeFrontdeskKit\Security\FrontdeskSecurityExtension:
